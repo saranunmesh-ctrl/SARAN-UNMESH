@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio and online resume.">
+  <title>Your Name | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f8fc; --surface: #fff; --text: #172033; --muted: #657087;
+      --accent: #6558e8; --accent-dark: #4b40c5; --line: #e7e9f1;
+      --soft: #efedff; --shadow: 0 18px 50px rgba(29, 36, 68, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247,248,252,.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(231,233,241,.8); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .menu { display: none; border: 0; background: none; font-size: 1.5rem; color: var(--text); }
+    .hero { padding: 94px 0 76px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-dark); background: var(--soft); padding: 7px 13px; border-radius: 99px; font-size: .82rem; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #28b67a; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.065em; margin: 22px 0 18px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 620px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: .2s; cursor: pointer; }
+    .btn.primary { color: white; background: var(--accent); border-color: var(--accent); box-shadow: 0 9px 22px rgba(101,88,232,.22); }
+    .btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn.secondary { background: var(--surface); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .profile-card { background: linear-gradient(145deg, #766bf0, #4d43bf); color: white; padding: 30px; border-radius: 28px; box-shadow: var(--shadow); transform: rotate(2deg); }
+    .avatar { width: 110px; height: 110px; border-radius: 28px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 2.5rem; font-weight: 850; border: 1px solid rgba(255,255,255,.25); margin-bottom: 30px; }
+    .profile-card small { color: rgba(255,255,255,.75); }
+    .profile-card h2 { margin: 4px 0 0; font-size: 1.55rem; }
+    .profile-card p { color: rgba(255,255,255,.82); margin-bottom: 0; }
+    section { padding: 68px 0; }
+    .section-head { margin-bottom: 28px; }
+    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-weight: 800; font-size: .75rem; }
+    h2.section-title { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.045em; margin: 6px 0 8px; line-height: 1.15; }
+    .section-intro { color: var(--muted); max-width: 650px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 6px 24px rgba(29,36,68,.035); }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .tag { background: var(--soft); color: var(--accent-dark); border-radius: 9px; padding: 7px 11px; font-weight: 700; font-size: .88rem; }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { border-left: 3px solid #d9d5ff; padding: 3px 0 5px 20px; }
+    .timeline-item .meta { color: var(--accent); font-size: .85rem; font-weight: 750; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); font-size: 1.2rem; }
+    .project-link { color: var(--accent); font-weight: 750; font-size: .9rem; display: inline-block; margin-top: 16px; }
+    .contact-box { background: #1b2340; color: white; border-radius: 24px; padding: clamp(26px, 5vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box p { color: #c3c9da; max-width: 550px; }
+    .contact-box .btn { background: white; color: #1b2340; border-color: white; white-space: nowrap; }
+    footer { padding: 28px 0 38px; color: var(--muted); font-size: .9rem; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .socials { display: flex; gap: 18px; }
+    .socials a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 35px; }
+      .profile-card { max-width: 430px; transform: none; }
+      .grid { grid-template-columns: 1fr; }
+      .navlinks { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; gap: 14px; }
+      .navlinks.open { display: flex; }
+      .menu { display: block; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media print {
+      header, .actions, .contact-box .btn, footer .socials { display: none !important; }
+      body { background: white; }
+      .hero, section { padding: 24px 0; }
+      .card, .profile-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#home">YOUR<span>NAME</span>.</a>
+        <button class="menu" aria-label="Open navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+        <div class="navlinks">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> OPEN TO OPPORTUNITIES</div>
+          <h1>Hello, I'm<br><span>Your Name.</span></h1>
+          <p class="lead">A motivated <strong>Student / Aspiring Professional</strong> who enjoys learning, solving problems, and building useful things. Welcome to my online resume.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work ↗</a>
+            <button class="btn secondary" onclick="window.print()">Print / Save as PDF ↓</button>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar">YN</div>
+          <small>LET'S CONNECT</small>
+          <h2>Your Name</h2>
+          <p>Your role · Your city, country</p>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div class="section-head"><div class="kicker">A little introduction</div><h2 class="section-title">About me</h2>
+          <p class="section-intro">Write 3–4 sentences about who you are, what you are studying or doing, what interests you, and the kind of opportunity you are looking for.</p></div>
+        <div class="card"><h3>My goal</h3><p>I'm looking for opportunities to learn, contribute to a team, and grow my skills through real-world projects and experience.</p></div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head"><div class="kicker">What I bring</div><h2 class="section-title">Skills</h2><p class="section-intro">Replace these examples with skills you can confidently discuss.</p></div>
+        <div class="card">
+          <h3>Technical skills</h3><div class="skills"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Microsoft Office</span></div>
+          <h3 style="margin-top:25px">Personal skills</h3><div class="skills"><span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Problem solving</span><span class="tag">Time management</span></div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="section-head"><div class="kicker">My background</div><h2 class="section-title">Education & experience</h2></div>
+        <div class="card timeline">
+          <div class="timeline-item"><div class="meta">YEAR – YEAR</div><h3>Your degree / course</h3><p>Your college or institution · Your location</p><p>Add a relevant achievement, subject, or activity here.</p></div>
+          <div class="timeline-item"><div class="meta">YEAR – YEAR</div><h3>Internship / volunteering / work (if applicable)</h3><p>Organization name · Your role</p><p>Describe what you did and what you learned. If you have no experience yet, use this space for clubs, volunteering, or coursework.</p></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head"><div class="kicker">Things I've worked on</div><h2 class="section-title">Featured projects</h2><p class="section-intro">Showcase class assignments, personal projects, volunteer work, or anything you have created.</p></div>
+        <div class="grid">
+          <article class="card"><div class="project-top"><div class="project-icon">✦</div><span class="kicker">PROJECT 01</span></div><h3>Project name one</h3><p>Explain the problem, what you made, which tools you used, and what the result was.</p><a class="project-link" href="https://github.com/" target="_blank" rel="noopener">Add project link ↗</a></article>
+          <article class="card"><div class="project-top"><div class="project-icon">⌘</div><span class="kicker">PROJECT 02</span></div><h3>Project name two</h3><p>Briefly describe another project or achievement. Add a screenshot or demo link when you have one.</p><a class="project-link" href="https://github.com/" target="_blank" rel="noopener">Add project link ↗</a></article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact-box"><div><div class="kicker" style="color:#aaa4ff">GET IN TOUCH</div><h2 class="section-title">Let's work together.</h2><p>Have an opportunity or want to know more about my work? I'd be happy to hear from you.</p></div><a class="btn" href="mailto:your.email@example.com">Email me ↗</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Your Name. Built with care.</span><div class="socials"><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
